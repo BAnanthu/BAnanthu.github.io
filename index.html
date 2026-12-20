@@ -162,7 +162,7 @@
               <p>Structured tables and unstructured files (PDFs, photos, field surveys) brought into one clean, queryable store.</p>
               <div class="pillar__split">
                 <div><span class="tag tag--proven">Proven in production</span>
-                  <ul><li>S3-event-triggered ingestion</li><li>SQS consumers on FastAPI workers</li><li>Mobile ZIP sync and asset-data merging</li><li>OCR and Amazon Rekognition extraction</li></ul></div>
+                  <ul><li>S3-event-triggered ingestion</li><li>SQS consumers on FastAPI workers</li><li>Custom task manager with a dedicated worker service</li><li>Mobile ZIP sync and asset-data merging</li><li>OCR and Amazon Rekognition extraction</li></ul></div>
                 <div><span class="tag tag--next">Building toward</span>
                   <ul><li>Chunking and embeddings for RAG</li><li>pgvector hybrid retrieval</li><li>Airflow / Spark orchestration</li></ul></div>
               </div>
@@ -190,7 +190,7 @@
               <p>Data an AI can trust: validated, scoped by role, auditable, and never stale.</p>
               <div class="pillar__split">
                 <div><span class="tag tag--proven">Proven in production</span>
-                  <ul><li>Automated validation before delivery</li><li>Hierarchical RBAC, SSO, Cognito / JWT</li><li>SOC 2 supporting controls</li><li>Hash-chained, append-only audit logs</li></ul></div>
+                  <ul><li>Survey-to-report data integrity, validated at every step</li><li>MFA, SSO and cookie-based Cognito auth</li><li>Hierarchical RBAC with scoped access</li><li>SOC 2 supporting controls</li><li>Hash-chained, append-only audit logs</li></ul></div>
                 <div><span class="tag tag--next">Building toward</span>
                   <ul><li>Row-level policies for AI access</li><li>Schema contracts and freshness SLAs</li><li>Pipeline-health and data-freshness monitoring</li></ul></div>
               </div>
@@ -291,11 +291,11 @@
 
         <div class="stages">
           <div class="stage reveal"><span class="mono">01 · Ingest</span><p>Pre-signed uploads, S3 event triggers and SQS queues absorb bursts of field data without dropping a file.</p></div>
-          <div class="stage reveal"><span class="mono">02 · Process</span><p>Celery and FastAPI workers extract, OCR, compress and merge, with retries, worker tuning and memory-safe batching.</p></div>
+          <div class="stage reveal"><span class="mono">02 · Process</span><p>A custom task manager and dedicated worker service, alongside Celery and FastAPI workers, extract, OCR, compress and merge, with retries and tuned memory.</p></div>
           <div class="stage reveal"><span class="mono">03 · Validate</span><p>Automated checks catch missing, inconsistent and out-of-range data before anything reaches a client.</p></div>
           <div class="stage reveal"><span class="mono">04 · Store</span><p>PostgreSQL modelled around the domain, with SQL tuned for 100K+ record workflows. pgvector next, for embeddings beside the rows.</p></div>
           <div class="stage reveal"><span class="mono">05 · Serve</span><p>Role-scoped APIs and document engines today. Governed MCP tools for AI agents next.</p></div>
-          <div class="stage stage--obs reveal"><span class="mono">06 · Observe</span><p>New Relic, CloudWatch, Grafana and Kibana; success and failure alerts; queue-failure and incident response with DevOps.</p></div>
+          <div class="stage stage--obs reveal"><span class="mono">06 · Observe</span><p>Every report run tracked and logged end to end; New Relic, CloudWatch, Grafana and Kibana; success and failure alerts; incident response with DevOps.</p></div>
         </div>
       </div>
     </section>
@@ -321,12 +321,14 @@
               consumer goods.
             </p>
             <ul class="case__list">
-              <li>Led the platform end to end, from mobile field surveys through QA/QC to executive deliverables</li>
+              <li>Led the platform end to end and owned the survey application workflow, from mobile field capture through sync, QA/QC and reports, with <strong>data integrity as the top priority</strong></li>
               <li>Designed hierarchical APIs across project → region → site → building → asset, with upstream and downstream cost recalculation</li>
               <li>Built a template-driven report engine for Word, PDF, Excel and PowerPoint, with dynamic charts, SVG visualisations and headless-Chromium rendering</li>
               <li>Engineered event-driven processing: Celery / Redis, FastAPI workers consuming SQS, S3-triggered ingestion</li>
+              <li>Built a custom background task manager with a dedicated worker service: job queueing, status and progress tracking, retries and failure handling for long-running reports and data jobs</li>
+              <li>Built a detailed tracking and logging system for report generation: every run traced end to end (status, progress, timings, errors) for auditing and fast troubleshooting</li>
               <li>Bulk image pipeline: chunked uploads, EXIF, compression, thumbnails, OCR and Amazon Rekognition</li>
-              <li>Hierarchical RBAC, enterprise SSO, Cognito / JWT / cookie auth and SOC 2 supporting controls</li>
+              <li>Security: MFA, enterprise SSO login, cookie-based authentication with AWS Cognito, JWT, hierarchical RBAC, reCAPTCHA and SOC 2 supporting controls</li>
               <li>Mobile sync pipeline: pre-signed S3 uploads, ZIP extraction, SQS processing and asset-data merging</li>
               <li>Optimised long-running reports and workflows: SQL tuning, memory fixes, Celery / worker tuning, multithreading and parallel processing</li>
               <li>Configurable success / failure notifications, recipient settings and scheduled weekly reports from reusable templates</li>
@@ -498,11 +500,11 @@
         <div class="caps">
           <div class="cap reveal"><h4>Languages &amp; APIs</h4><p>Python · SQL · FastAPI · Django · DRF · Flask · SQLAlchemy · REST · WebSockets / Channels · Pytest</p></div>
           <div class="cap reveal"><h4>Data &amp; storage</h4><p>PostgreSQL · PgBouncer · Redis · MySQL · SQLite · SQL tuning · data migrations · large-dataset optimisation</p></div>
-          <div class="cap reveal"><h4>Distributed processing</h4><p>Celery · SQS consumers · event-driven design · schedulers · retries · multithreading · Kafka basics</p></div>
+          <div class="cap reveal"><h4>Distributed processing</h4><p>Celery · custom task manager · dedicated worker services · SQS consumers · event-driven design · schedulers · retries · multithreading · Kafka basics</p></div>
           <div class="cap reveal"><h4>Cloud</h4><p>AWS: EC2, S3, Lambda, RDS, SQS, SNS, Cognito, CloudWatch, EventBridge, SSM, API Gateway · GCP</p></div>
           <div class="cap reveal"><h4>Document automation</h4><p>python-docx · python-pptx · XlsxWriter · Aspose Words · Highcharts · headless Chromium</p></div>
-          <div class="cap reveal"><h4>Security &amp; governance</h4><p>SSO · RBAC · hierarchical permissions · JWT · Cognito · reCAPTCHA · SOC 2 controls · Azure AD B2C · Snyk · Aikido · Drata</p></div>
-          <div class="cap reveal"><h4>Observability &amp; reliability</h4><p>New Relic · CloudWatch logs &amp; alarms · Grafana · Prometheus · Elastic / Kibana · alerting · incident response</p></div>
+          <div class="cap reveal"><h4>Security &amp; governance</h4><p>MFA · SSO · cookie-based auth · RBAC · hierarchical permissions · JWT · Cognito · reCAPTCHA · SOC 2 controls · Azure AD B2C · Snyk · Aikido · Drata</p></div>
+          <div class="cap reveal"><h4>Observability &amp; reliability</h4><p>Report and job run tracking · New Relic · CloudWatch logs &amp; alarms · Grafana · Prometheus · Elastic / Kibana · alerting · incident response</p></div>
           <div class="cap reveal"><h4>Delivery &amp; DevOps</h4><p>Docker · Nginx · Gunicorn / Uvicorn · Jenkins · Harness · GitHub Actions · Bitbucket · GitLab · Linux</p></div>
           <div class="cap reveal"><h4>Also shipped with</h4><p>Flutter · Dart · PyQt5 · Next.js / React · Node / Express · Vue (basic) · jQuery · MongoDB · Firebase · pandas · NumPy</p></div>
           <div class="cap reveal"><h4>Ways of working</h4><p>Scrum · Jira · client requirement sessions · solution proposals · pre-release reviews · mentoring and training</p></div>

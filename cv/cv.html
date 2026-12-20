@@ -77,10 +77,10 @@
     <dl class="skills">
       <dt>Languages &amp; APIs</dt><dd>Python, SQL · FastAPI, Django, Django REST Framework, Flask, SQLAlchemy · REST, WebSockets / Channels · Pytest</dd>
       <dt>Data &amp; storage</dt><dd>PostgreSQL, PgBouncer, Redis, MySQL · SQL tuning, data modelling, data migrations, 50K–100K+ record workflows</dd>
-      <dt>Pipelines &amp; async</dt><dd>Celery, FastAPI workers, Amazon SQS consumers, S3 event triggers, schedulers, retries, multithreading, Kafka (basic)</dd>
+      <dt>Pipelines &amp; async</dt><dd>Celery, custom task manager with dedicated worker service, FastAPI workers, Amazon SQS consumers, S3 event triggers, schedulers, retries, multithreading, Kafka (basic)</dd>
       <dt>Cloud</dt><dd>AWS: EC2, S3, Lambda, RDS, SQS, SNS, Cognito, CloudWatch, EventBridge, Systems Manager, API Gateway · GCP</dd>
-      <dt>Observability</dt><dd>New Relic, CloudWatch logs &amp; alarms, Grafana, Prometheus, Elastic / Kibana · alerting, incident response</dd>
-      <dt>Security &amp; governance</dt><dd>SSO, RBAC, hierarchical permissions, JWT, AWS Cognito, Azure AD B2C, reCAPTCHA, SOC 2 controls · Snyk, Aikido, Drata</dd>
+      <dt>Observability</dt><dd>Report and job run tracking, New Relic, CloudWatch logs &amp; alarms, Grafana, Prometheus, Elastic / Kibana · alerting, incident response</dd>
+      <dt>Security &amp; governance</dt><dd>MFA, SSO, cookie-based auth with AWS Cognito, JWT, RBAC, hierarchical permissions, Azure AD B2C, reCAPTCHA, SOC 2 controls · Snyk, Aikido, Drata</dd>
       <dt>Document automation</dt><dd>python-docx, python-pptx, XlsxWriter, Aspose Words Cloud, Highcharts, Selenium (headless Chromium)</dd>
       <dt>Delivery</dt><dd>Docker, Nginx, Gunicorn / Uvicorn, Jenkins, Harness, GitHub Actions, Git (GitHub, Bitbucket, GitLab), Linux, Scrum, Jira</dd>
       <dt>Also shipped with</dt><dd>TypeScript, Next.js / React, Flutter / Dart, PyQt5, Node / Express, MongoDB, Firebase, pandas, NumPy</dd>
@@ -99,13 +99,16 @@
 
       <div class="project">FCA Tracker <span>— facility condition assessment &amp; capital-planning platform · team of ~17</span></div>
       <ul>
-        <li>Led backend development end to end, from mobile field surveys through QA/QC to executive deliverables, for global enterprises in banking, healthcare, aerospace, technology, semiconductor and consumer goods.</li>
+        <li>Led backend development end to end for global enterprises in banking, healthcare, aerospace, technology, semiconductor and consumer goods.</li>
+        <li>Owned the survey application workflow end to end, from mobile field capture through sync, QA/QC and executive reports, with <strong>data integrity as the top priority</strong>.</li>
         <li>Designed scalable REST APIs and hierarchical business logic across project, region, site, building and asset levels, with upstream and downstream cost recalculation for capital planning.</li>
         <li>Built a template-driven report engine for Word, PDF, Excel and PowerPoint with dynamic charts, SVG visualisations and headless-Chromium rendering, cutting reporting <strong>from months to minutes</strong>.</li>
         <li>Engineered event-driven processing: Celery / Redis and FastAPI workers consuming Amazon SQS, with S3-triggered ingestion and background processing.</li>
+        <li>Built a custom background task manager with a dedicated worker service: job queueing, status and progress tracking, retries and failure handling for long-running reports and data jobs.</li>
+        <li>Built a detailed tracking and logging system for report generation: every run traced end to end (status, progress, timings, errors) for auditing and fast troubleshooting.</li>
         <li>Built the mobile sync pipeline (pre-signed S3 uploads, ZIP extraction, SQS processing, asset-data merging) and bulk image processing (chunked uploads, EXIF, compression, thumbnails, OCR, Amazon Rekognition).</li>
         <li>Worked with an integrated AI team on workflows that extract asset details and key data, cutting extraction effort <strong>from weeks to days</strong>; built automated validation for missing, inconsistent and out-of-range data.</li>
-        <li>Implemented hierarchical RBAC, enterprise SSO, AWS Cognito / JWT / cookie authentication and reCAPTCHA, supporting SOC 2 requirements.</li>
+        <li>Implemented MFA, enterprise SSO login, cookie-based authentication with AWS Cognito, JWT, hierarchical RBAC and reCAPTCHA, supporting SOC 2 requirements.</li>
         <li>Optimised long-running reports and workflows through SQL tuning, memory improvements, Celery / worker tuning, multithreading and parallel processing.</li>
         <li>Monitored the platform and handled incidents with DevOps across AWS and GCP (New Relic, CloudWatch, Grafana, Kibana): queue failures, multi-instance behaviour, environment configuration and CI/CD on Jenkins and Harness.</li>
         <li>Designed configurable success / failure notifications and scheduled weekly reports from reusable templates.</li>
