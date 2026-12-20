@@ -190,7 +190,7 @@
               <p>Data an AI can trust: validated, scoped by role, auditable, and never stale.</p>
               <div class="pillar__split">
                 <div><span class="tag tag--proven">Proven in production</span>
-                  <ul><li>Survey-to-report data integrity, validated at every step</li><li>MFA, SSO and cookie-based Cognito auth</li><li>Hierarchical RBAC with scoped access</li><li>SOC 2 supporting controls</li><li>Hash-chained, append-only audit logs</li></ul></div>
+                  <ul><li>Survey-to-report data integrity, validated at every step</li><li>OWASP-audited platform with SSL Labs A+ TLS</li><li>MFA, SSO and cookie-based Cognito auth</li><li>Hierarchical RBAC with scoped access</li><li>SOC 2 supporting controls</li><li>Hash-chained, append-only audit logs</li></ul></div>
                 <div><span class="tag tag--next">Building toward</span>
                   <ul><li>Row-level policies for AI access</li><li>Schema contracts and freshness SLAs</li><li>Pipeline-health and data-freshness monitoring</li></ul></div>
               </div>
@@ -394,17 +394,21 @@
               every action can be proven.</strong>
             </p>
             <ul class="case__list">
-              <li>Slot booking that holds up under race conditions, tested against a real PostgreSQL 18</li>
-              <li>Razorpay payments with verified webhooks, holds, refunds, idempotency keys and a reconciliation sweep</li>
-              <li>Append-only, hash-chained payment ledger and audit log: who did what, before → after, provably</li>
-              <li>Self-monitoring operations: an every-minute sweep expires holds, recovers missed payment webhooks and retries refunds; every job run is recorded; the owner gets daily ledger fingerprints and urgent alerts</li>
-              <li>Staff admin with 2-step sign-in, role checks and runtime kill-switches for bookings, payments and refunds</li>
-              <li>10 languages including right-to-left Arabic and Hebrew; CI gates (types, lint, unit, DB, E2E) before automatic deploys</li>
+              <li><strong>Independent production-grade audit</strong> against OWASP Top 10, OWASP API Security Top 10 and ASVS Level 2: no critical issues and no defects in booking or money logic; SSL Labs <strong>A+</strong> TLS with HSTS</li>
+              <li>No double booking: PostgreSQL advisory locks plus a unique index, proven by tests in which exactly 3 of 50 simultaneous guests get the last 3 kayaks</li>
+              <li>Money rules enforced in code and in the database: server-side prices, idempotency keys, verified Razorpay webhooks, and refunds only on a named staff member’s click, checked against Razorpay first</li>
+              <li>Every release simulates about 380 random guests through every booking and money path, each checked against an independent price and refund calculation</li>
+              <li>Append-only, hash-chained payment ledger and audit log: who did what, before → after, with request ids</li>
+              <li>Hardened staff sign-in: scrypt hashing, lockout and rate limits, TOTP 2-step codes, <code>__Host-</code> HttpOnly SameSite=Strict session cookies</li>
+              <li>Self-monitoring operations: an every-minute sweep under a lock recovers missed webhooks and retries refunds; every job run recorded; structured JSON logs with personal data redacted; owner alerts and daily ledger fingerprints</li>
+              <li>CI on every push (format, types, lint, tests, build, E2E) and deploys built off-server, health-checked for 30 seconds with automatic rollback; 87 releases in 10 days, each through the full chain</li>
+              <li>10 languages including right-to-left Arabic and Hebrew; works on weak networks and budget phones</li>
             </ul>
-            <div class="impact">
-              <div><span class="impact__v">103</span><span class="impact__l">test files: unit, DB, E2E</span></div>
-              <div><span class="impact__v">10</span><span class="impact__l">languages, incl. RTL</span></div>
-              <div><span class="impact__v">0</span><span class="impact__l">card details stored on the server</span></div>
+            <div class="impact impact--4">
+              <div><span class="impact__v">A+</span><span class="impact__l">SSL Labs TLS grade</span></div>
+              <div><span class="impact__v">462</span><span class="impact__l">unit tests passing</span></div>
+              <div><span class="impact__v">123</span><span class="impact__l">database security &amp; money tests</span></div>
+              <div><span class="impact__v">60</span><span class="impact__l">E2E browser tests</span></div>
             </div>
             <div class="chips"><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>PostgreSQL 18</span><span>Drizzle</span><span>Razorpay</span><span>Zod</span><span>Vitest</span><span>Playwright</span><span>GitHub Actions</span></div>
             <a class="link-arrow magnetic" href="https://shifasportshub.com" target="_blank" rel="noopener">Visit shifasportshub.com <span>↗</span></a>

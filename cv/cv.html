@@ -132,10 +132,11 @@
       </div>
       <ul>
         <li>Designed, built and deployed a booking and payments platform for a kayaking and turf venue, alone and end to end: Next.js 16, React 19, TypeScript, PostgreSQL 18, Drizzle.</li>
-        <li>Razorpay payments with verified webhooks, holds, refunds and idempotency keys; slot booking tested against race conditions on a real PostgreSQL database.</li>
-        <li>Append-only, hash-chained payment ledger and audit log; staff admin with 2-step sign-in, role checks and runtime kill-switches.</li>
-        <li>Self-monitoring operations: an every-minute sweep recovers missed webhooks and retries refunds; every job run is recorded; owner gets daily ledger fingerprints and urgent alerts.</li>
-        <li>10 languages including right-to-left; 103 test files (unit, database, Playwright E2E) gate automatic CI/CD deploys to a VPS.</li>
+        <li>Passed a production-grade security audit against OWASP Top 10, OWASP API Top 10 and ASVS Level 2 with no critical issues and no defects in booking or money logic; SSL Labs <strong>A+</strong> TLS.</li>
+        <li>No double booking (PostgreSQL advisory locks and a unique index), proven by a test in which exactly 3 of 50 simultaneous guests win the last 3 places.</li>
+        <li>Money rules in code and database: server-side prices, idempotency keys, verified Razorpay webhooks, refunds only on a staff click; append-only, hash-chained ledger and audit log.</li>
+        <li>462 unit tests, 123 real-PostgreSQL security and money tests, 60 Playwright E2E tests, and a release simulation of about 380 random guests checked against an independent calculation.</li>
+        <li>Self-monitoring operations (every-minute sweep, job-run history, redacted structured logs, owner alerts); CI/CD with off-server builds, health checks and automatic rollback.</li>
       </ul>
     </div>
 
