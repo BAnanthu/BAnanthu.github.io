@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>B Ananthu — CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  @page { size: A4; margin: 13mm 14mm 12mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Manrope", Arial, sans-serif; font-size: 9.1pt; line-height: 1.42; color: #1d1f24; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { margin: 0; font-weight: 400; }
+  ul { margin: 3px 0 0; padding-left: 14px; }
+  li { margin: 1.6px 0; padding-left: 2px; }
+  li::marker { color: #9a7a45; }
+  strong { font-weight: 700; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 9px; border-bottom: 1.4px solid #1d1f24; }
+  .name { font-family: "Instrument Serif", Georgia, serif; font-size: 30pt; line-height: 1; letter-spacing: -.3px; }
+  .role { font-size: 10pt; font-weight: 600; margin-top: 5px; }
+  .role span { color: #9a7a45; }
+  .contact { text-align: right; font-size: 8.6pt; line-height: 1.6; color: #3a3d44; }
+
+  section { margin-top: 11px; }
+  h2 { font-size: 8.2pt; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: #9a7a45; padding-bottom: 3px; border-bottom: .6px solid #d9d3c7; margin-bottom: 6px; }
+  .summary { margin: 0; }
+
+  .skills { display: grid; grid-template-columns: 152px 1fr; gap: 1px 10px; }
+  .skills dt { font-weight: 700; }
+  .skills dd { margin: 0; color: #2c2f35; }
+
+  .job { margin-top: 8px; }
+  .job__head, .project { break-after: avoid; }
+  li { break-inside: avoid; }
+  .job:first-of-type { margin-top: 2px; }
+  .job__head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .job__title { font-size: 10pt; font-weight: 700; }
+  .job__title span { font-weight: 500; color: #3a3d44; }
+  .job__when { font-size: 8.6pt; color: #5c5f66; white-space: nowrap; }
+  .project { margin-top: 5px; font-weight: 700; font-size: 9.3pt; }
+  .project span { font-weight: 500; color: #5c5f66; }
+  .stack { font-size: 8.3pt; color: #5c5f66; margin-top: 2px; }
+  .stack b { color: #3a3d44; font-weight: 600; }
+
+  .edu { display: flex; justify-content: space-between; }
+  .focus-note { font-size: 8.4pt; color: #5c5f66; margin-top: 3px; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1 class="name">B Ananthu</h1>
+      <div class="role">Senior Software Engineer — Python <span>·</span> AI Data Engineering</div>
+    </div>
+    <div class="contact">
+      +91 89219 93008 · <a href="mailto:bananthu97@gmail.com">bananthu97@gmail.com</a><br />
+      <a href="https://bananthu.github.io">bananthu.github.io</a> · <a href="https://www.linkedin.com/in/ananthu-b-91351a139/">linkedin.com/in/ananthu-b-91351a139</a><br />
+      <a href="https://github.com/BAnanthu">github.com/BAnanthu</a> · Kollam, Kerala, India
+    </div>
+  </header>
+
+  <section>
+    <h2>Profile</h2>
+    <p class="summary">
+      Senior backend engineer with <strong>6+ years</strong> building enterprise Python data platforms (Django, FastAPI,
+      PostgreSQL, AWS) for complex, data-heavy workflows. Led backend development of <strong>FCA Tracker</strong>, a
+      facility-condition and capital-planning platform used by global enterprises, which turns field surveys, asset data
+      and capital requests into 10-year, board-ready investment plans. Built its report-automation engine, cutting
+      turnaround <strong>from months to minutes</strong>. Strong in event-driven pipelines, data quality, RBAC governance and
+      production observability. Now focused on <strong>AI data engineering</strong>: multimodal ingestion, retrieval (RAG)
+      and governed data access for AI agents.
+    </p>
+  </section>
+
+  <section>
+    <h2>Core skills</h2>
+    <dl class="skills">
+      <dt>Languages &amp; APIs</dt><dd>Python, SQL · FastAPI, Django, Django REST Framework, Flask, SQLAlchemy · REST, WebSockets / Channels · Pytest</dd>
+      <dt>Data &amp; storage</dt><dd>PostgreSQL, PgBouncer, Redis, MySQL · SQL tuning, data modelling, data migrations, 50K–100K+ record workflows</dd>
+      <dt>Pipelines &amp; async</dt><dd>Celery, FastAPI workers, Amazon SQS consumers, S3 event triggers, schedulers, retries, multithreading, Kafka (basic)</dd>
+      <dt>Cloud</dt><dd>AWS: EC2, S3, Lambda, RDS, SQS, SNS, Cognito, CloudWatch, EventBridge, Systems Manager, API Gateway · GCP</dd>
+      <dt>Observability</dt><dd>New Relic, CloudWatch logs &amp; alarms, Grafana, Prometheus, Elastic / Kibana · alerting, incident response</dd>
+      <dt>Security &amp; governance</dt><dd>SSO, RBAC, hierarchical permissions, JWT, AWS Cognito, Azure AD B2C, reCAPTCHA, SOC 2 controls · Snyk, Aikido, Drata</dd>
+      <dt>Document automation</dt><dd>python-docx, python-pptx, XlsxWriter, Aspose Words Cloud, Highcharts, Selenium (headless Chromium)</dd>
+      <dt>Delivery</dt><dd>Docker, Nginx, Gunicorn / Uvicorn, Jenkins, Harness, GitHub Actions, Git (GitHub, Bitbucket, GitLab), Linux, Scrum, Jira</dd>
+      <dt>Also shipped with</dt><dd>TypeScript, Next.js / React, Flutter / Dart, PyQt5, Node / Express, MongoDB, Firebase, pandas, NumPy</dd>
+      <dt>AI data (current focus)</dt><dd>RAG pipelines, embeddings, pgvector, MCP servers and agent tooling, Airflow, Spark · Claude Code and Cursor in daily work</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+
+    <div class="job">
+      <div class="job__head">
+        <div class="job__title">Software Engineer <span>· Spericorn Technology Inc, Technopark, Trivandrum</span></div>
+        <div class="job__when">Jan 2022 – Present</div>
+      </div>
+
+      <div class="project">FCA Tracker <span>— facility condition assessment &amp; capital-planning platform · team of ~17</span></div>
+      <ul>
+        <li>Led backend development end to end, from mobile field surveys through QA/QC to executive deliverables, for global enterprises in banking, healthcare, aerospace, technology, semiconductor and consumer goods.</li>
+        <li>Designed scalable REST APIs and hierarchical business logic across project, region, site, building and asset levels, with upstream and downstream cost recalculation for capital planning.</li>
+        <li>Built a template-driven report engine for Word, PDF, Excel and PowerPoint with dynamic charts, SVG visualisations and headless-Chromium rendering, cutting reporting <strong>from months to minutes</strong>.</li>
+        <li>Engineered event-driven processing: Celery / Redis and FastAPI workers consuming Amazon SQS, with S3-triggered ingestion and background processing.</li>
+        <li>Built the mobile sync pipeline (pre-signed S3 uploads, ZIP extraction, SQS processing, asset-data merging) and bulk image processing (chunked uploads, EXIF, compression, thumbnails, OCR, Amazon Rekognition).</li>
+        <li>Worked with an integrated AI team on workflows that extract asset details and key data, cutting extraction effort <strong>from weeks to days</strong>; built automated validation for missing, inconsistent and out-of-range data.</li>
+        <li>Implemented hierarchical RBAC, enterprise SSO, AWS Cognito / JWT / cookie authentication and reCAPTCHA, supporting SOC 2 requirements.</li>
+        <li>Optimised long-running reports and workflows through SQL tuning, memory improvements, Celery / worker tuning, multithreading and parallel processing.</li>
+        <li>Monitored the platform and handled incidents with DevOps across AWS and GCP (New Relic, CloudWatch, Grafana, Kibana): queue failures, multi-instance behaviour, environment configuration and CI/CD on Jenkins and Harness.</li>
+        <li>Designed configurable success / failure notifications and scheduled weekly reports from reusable templates.</li>
+        <li>Delivered production data updates within 4–5 hours (never more than one business day) with backup verification, rollback plans, reconciliation and client-facing Excel change reports.</li>
+        <li>Gathered requirements with clients, proposed solutions within product patterns, reviewed features before release, and owned release scripts and database migrations.</li>
+      </ul>
+      <div class="stack"><b>Stack:</b> Python, Django, FastAPI, PostgreSQL, PgBouncer, Celery, Redis, AWS (SQS, S3, Lambda, EventBridge, RDS, Cognito), GCP, New Relic</div>
+
+      <div class="project">Other products <span>— desktop, kiosk and serverless</span></div>
+      <ul>
+        <li><strong>Opstra Offline POS:</strong> cross-platform PyQt5 point of sale with billing, multiple price lists, customer groups, offers, loyalty and integrated email, working fully offline.</li>
+        <li><strong>Frozen Brothers ICE Track:</strong> Raspberry Pi touchscreen interface and telemetry layer for frozen-drink machines: settings, live machine data, error logs, alerts and in-store video ads.</li>
+        <li><strong>AWS Lambda ops services:</strong> S3 lifecycle-policy checks, CloudWatch Events scheduled logging, SNS notifications, Excel logs, Lambda layers and SSM-managed configuration.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job__head">
+        <div class="job__title">Independent Engineer <span>· Shifa Sports Hub (shifasportshub.com)</span></div>
+        <div class="job__when">2026</div>
+      </div>
+      <ul>
+        <li>Designed, built and deployed a booking and payments platform for a kayaking and turf venue, alone and end to end: Next.js 16, React 19, TypeScript, PostgreSQL 18, Drizzle.</li>
+        <li>Razorpay payments with verified webhooks, holds, refunds and idempotency keys; slot booking tested against race conditions on a real PostgreSQL database.</li>
+        <li>Append-only, hash-chained payment ledger and audit log; staff admin with 2-step sign-in, role checks and runtime kill-switches.</li>
+        <li>Self-monitoring operations: an every-minute sweep recovers missed webhooks and retries refunds; every job run is recorded; owner gets daily ledger fingerprints and urgent alerts.</li>
+        <li>10 languages including right-to-left; 103 test files (unit, database, Playwright E2E) gate automatic CI/CD deploys to a VPS.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job__head">
+        <div class="job__title">Junior Software Engineer <span>· Suffix E Solutions, Trivandrum</span></div>
+        <div class="job__when">Oct 2020 – Jan 2022</div>
+      </div>
+      <ul>
+        <li><strong>FAMA:</strong> ticketing platform for agricultural officers and scientists to raise, track and resolve farmers’ issues (Django REST Framework, WebSockets, push notifications, admin dashboard; Flutter / GetX app).</li>
+        <li><strong>PharmAyush:</strong> AYUSH online pharmacy with cart, prescription upload and OCR ordering, order tracking, favourites, push notifications and online payments; Flutter app and Django backend, released on Google Play.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job__head">
+        <div class="job__title">Intern &amp; Part-time IT Trainer <span>· Scope India, Trivandrum</span></div>
+        <div class="job__when">Nov 2019 – Apr 2020</div>
+      </div>
+      <ul>
+        <li>Built a Django e-commerce web application (product catalogue, cart, checkout) and trained students in programming.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="edu">
+      <div><strong>B.Tech, Computer Science and Engineering</strong> · APJ Abdul Kalam Technological University (KTU)<br />
+        UKF College of Engineering and Technology, Parippally, Kollam · CGPA 7.01</div>
+      <div class="job__when">2015 – 2019</div>
+    </div>
+    <p class="focus-note">Projects: CIRI, a campus assistant automating bus entry / exit logs, gate passes and vehicle records (Python, JavaScript) · Wokey, a tourism trip-discovery app.</p>
+  </section>
+</body>
+</html>
