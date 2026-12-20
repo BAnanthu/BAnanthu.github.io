@@ -63,7 +63,7 @@ function init() {
     ivory: new THREE.Color("#ece7dd"),
     blue: new THREE.Color("#8fb3d9"),
   };
-  const clusterColor = (c) => (c === 2 || c === 7 ? palette.blue : c % 3 === 0 ? palette.gold2 : palette.gold);
+  const clusterColor = (c) => (c === 2 || c === 7 ? palette.blue : c % 2 === 0 ? palette.ivory : palette.gold);
 
   const target = new Float32Array(N * 3);
   const start = new Float32Array(N * 3);

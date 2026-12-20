@@ -192,7 +192,7 @@
                 <div><span class="tag tag--proven">Proven in production</span>
                   <ul><li>Automated validation before delivery</li><li>Hierarchical RBAC, SSO, Cognito / JWT</li><li>SOC 2 supporting controls</li><li>Hash-chained, append-only audit logs</li></ul></div>
                 <div><span class="tag tag--next">Building toward</span>
-                  <ul><li>Row-level policies for AI access</li><li>Schema contracts and freshness SLAs</li></ul></div>
+                  <ul><li>Row-level policies for AI access</li><li>Schema contracts and freshness SLAs</li><li>Pipeline-health and data-freshness monitoring</li></ul></div>
               </div>
             </article>
           </div>
@@ -207,13 +207,14 @@
           <p class="kicker reveal"><span>02</span> Architecture</p>
           <h2 class="section__title reveal">From raw field data to board-ready decisions, <em>and to AI.</em></h2>
           <p class="section__lead reveal">
-            The shape of the systems I build. Every stage is event-driven, retry-safe and observable. The last stage is
-            where the next part of my career sits: serving the same trusted data to AI agents.
+            The shape of the systems I build. Every stage is event-driven and retry-safe, and every stage is watched:
+            metrics, logs and alerts run underneath the whole pipeline. The last stage is where the next part of my
+            career sits: serving the same trusted data to AI agents.
           </p>
         </div>
 
         <div class="pipeline reveal" aria-hidden="true">
-          <svg viewBox="0 0 1200 360" class="pipeline__svg">
+          <svg viewBox="0 0 1200 450" class="pipeline__svg">
             <defs>
               <linearGradient id="pl" gradientUnits="userSpaceOnUse" x1="150" y1="0" x2="1100" y2="0"><stop offset="0" stop-color="#d6b37a" stop-opacity=".1" /><stop offset=".5" stop-color="#d6b37a" stop-opacity=".55" /><stop offset="1" stop-color="#8fb3d9" stop-opacity=".5" /></linearGradient>
               <filter id="glow"><feGaussianBlur stdDeviation="3" /><feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge></filter>
@@ -256,6 +257,23 @@
               <rect x="1100" y="250" width="90" height="40" rx="20" class="pl-ai" /><text x="1145" y="275" class="pl-ai-t">AI agents</text>
             </g>
 
+            <!-- observe layer -->
+            <g class="pl-obs">
+              <path id="o1" d="M300 252 V 372" /><path id="o2" d="M478 252 V 372" /><path id="o3" d="M656 252 V 372" />
+              <path id="o4" d="M834 252 V 372" /><path id="o5" d="M1010 256 V 372" />
+              <rect x="250" y="372" width="810" height="52" rx="26" />
+              <text x="282" y="403" class="pl-obs-n">06</text>
+              <text x="314" y="403" class="pl-obs-t">Observe</text>
+              <text x="1030" y="403" class="pl-obs-s" text-anchor="end">metrics · logs · alerts · retries · freshness · incidents</text>
+            </g>
+            <g class="pl-obs-dots">
+              <circle r="2.4"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#o1" /></animateMotion></circle>
+              <circle r="2.4"><animateMotion dur="2.2s" begin=".5s" repeatCount="indefinite"><mpath href="#o2" /></animateMotion></circle>
+              <circle r="2.4"><animateMotion dur="2.2s" begin="1s" repeatCount="indefinite"><mpath href="#o3" /></animateMotion></circle>
+              <circle r="2.4"><animateMotion dur="2.2s" begin="1.5s" repeatCount="indefinite"><mpath href="#o4" /></animateMotion></circle>
+              <circle r="2.4"><animateMotion dur="2.2s" begin=".8s" repeatCount="indefinite"><mpath href="#o5" /></animateMotion></circle>
+            </g>
+
             <g filter="url(#glow)" class="pl-dots">
               <circle r="3.2"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#p1" /></animateMotion></circle>
               <circle r="3.2"><animateMotion dur="2.8s" begin=".6s" repeatCount="indefinite"><mpath href="#p2" /></animateMotion></circle>
@@ -272,11 +290,12 @@
         </div>
 
         <div class="stages">
-          <div class="stage reveal"><span class="mono gold">01 · Ingest</span><p>Pre-signed uploads, S3 event triggers and SQS queues absorb bursts of field data without dropping a file.</p></div>
-          <div class="stage reveal"><span class="mono gold">02 · Process</span><p>Celery and FastAPI workers extract, OCR, compress and merge, with retries, dead-letter handling and tuned memory.</p></div>
-          <div class="stage reveal"><span class="mono gold">03 · Validate</span><p>Automated checks catch missing, inconsistent and out-of-range data before anything reaches a client.</p></div>
-          <div class="stage reveal"><span class="mono gold">04 · Store</span><p>PostgreSQL modelled around the domain, with SQL tuned for 100K+ record workflows and vectors alongside rows.</p></div>
-          <div class="stage reveal"><span class="mono gold">05 · Serve</span><p>Role-scoped APIs and document engines today. Governed MCP tools for AI agents next.</p></div>
+          <div class="stage reveal"><span class="mono">01 · Ingest</span><p>Pre-signed uploads, S3 event triggers and SQS queues absorb bursts of field data without dropping a file.</p></div>
+          <div class="stage reveal"><span class="mono">02 · Process</span><p>Celery and FastAPI workers extract, OCR, compress and merge, with retries, worker tuning and memory-safe batching.</p></div>
+          <div class="stage reveal"><span class="mono">03 · Validate</span><p>Automated checks catch missing, inconsistent and out-of-range data before anything reaches a client.</p></div>
+          <div class="stage reveal"><span class="mono">04 · Store</span><p>PostgreSQL modelled around the domain, with SQL tuned for 100K+ record workflows. pgvector next, for embeddings beside the rows.</p></div>
+          <div class="stage reveal"><span class="mono">05 · Serve</span><p>Role-scoped APIs and document engines today. Governed MCP tools for AI agents next.</p></div>
+          <div class="stage stage--obs reveal"><span class="mono">06 · Observe</span><p>New Relic, CloudWatch, Grafana and Kibana; success and failure alerts; queue-failure and incident response with DevOps.</p></div>
         </div>
       </div>
     </section>
@@ -308,14 +327,19 @@
               <li>Engineered event-driven processing: Celery / Redis, FastAPI workers consuming SQS, S3-triggered ingestion</li>
               <li>Bulk image pipeline: chunked uploads, EXIF, compression, thumbnails, OCR and Amazon Rekognition</li>
               <li>Hierarchical RBAC, enterprise SSO, Cognito / JWT / cookie auth and SOC 2 supporting controls</li>
+              <li>Mobile sync pipeline: pre-signed S3 uploads, ZIP extraction, SQS processing and asset-data merging</li>
+              <li>Optimised long-running reports and workflows: SQL tuning, memory fixes, Celery / worker tuning, multithreading and parallel processing</li>
+              <li>Configurable success / failure notifications, recipient settings and scheduled weekly reports from reusable templates</li>
+              <li>Platform monitoring and incident response with DevOps across AWS and GCP: New Relic, CloudWatch, Grafana, Kibana; queue failures, multi-instance behaviour, CI/CD on Jenkins and Harness</li>
               <li>Production data changes within 4–5 hours, with backups, rollback plans and reconciliation reports</li>
+              <li>Requirements with clients, feature reviews before release, release scripts and database migrations</li>
             </ul>
             <div class="impact">
               <div><span class="impact__v">Months → minutes</span><span class="impact__l">report turnaround</span></div>
               <div><span class="impact__v">Weeks → days</span><span class="impact__l">AI-assisted data extraction</span></div>
               <div><span class="impact__v">AWS + GCP</span><span class="impact__l">cloud infrastructure</span></div>
             </div>
-            <div class="chips"><span>Python</span><span>Django</span><span>FastAPI</span><span>PostgreSQL</span><span>PgBouncer</span><span>Celery</span><span>Redis</span><span>SQS</span><span>Lambda</span><span>EventBridge</span><span>python-docx</span><span>python-pptx</span><span>XlsxWriter</span><span>Aspose</span><span>Selenium</span></div>
+            <div class="chips"><span>Python</span><span>Django</span><span>FastAPI</span><span>PostgreSQL</span><span>PgBouncer</span><span>Celery</span><span>Redis</span><span>SQS</span><span>Lambda</span><span>EventBridge</span><span>New Relic</span><span>python-docx</span><span>python-pptx</span><span>XlsxWriter</span><span>Aspose</span><span>Selenium</span></div>
           </div>
           <div class="case__visual" aria-hidden="true">
             <svg viewBox="0 0 420 460" class="tree">
@@ -371,6 +395,7 @@
               <li>Slot booking that holds up under race conditions, tested against a real PostgreSQL 18</li>
               <li>Razorpay payments with verified webhooks, holds, refunds, idempotency keys and a reconciliation sweep</li>
               <li>Append-only, hash-chained payment ledger and audit log: who did what, before → after, provably</li>
+              <li>Self-monitoring operations: an every-minute sweep expires holds, recovers missed payment webhooks and retries refunds; every job run is recorded; the owner gets daily ledger fingerprints and urgent alerts</li>
               <li>Staff admin with 2-step sign-in, role checks and runtime kill-switches for bookings, payments and refunds</li>
               <li>10 languages including right-to-left Arabic and Hebrew; CI gates (types, lint, unit, DB, E2E) before automatic deploys</li>
             </ul>
@@ -407,7 +432,7 @@
             <div class="mini__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="5" y="7" width="30" height="20" rx="2" /><path d="M14 33h12M20 27v6" /><path d="M11 17h6M11 21h10" /><circle cx="29" cy="13" r="2" class="off" /></svg></div>
             <p class="mono mini__meta">Spericorn · 2022 – 2023</p>
             <h4>Opstra Offline POS</h4>
-            <p>Cross-platform point of sale that keeps billing, price lists, offers and loyalty running when the internet drops, then syncs back.</p>
+            <p>Cross-platform point of sale with fast billing, multiple price lists, customer groups, spot discounts, offers, loyalty and integrated email, and it keeps working when the internet drops.</p>
             <div class="chips chips--sm"><span>PyQt5</span><span>MySQL</span><span>Offline-first</span></div>
           </article>
           <article class="mini reveal spot">
@@ -431,6 +456,34 @@
             <p>Ticketing platform for agricultural officers and scientists to raise, track and resolve farmers’ issues, with real-time WebSockets and push notifications.</p>
             <div class="chips chips--sm"><span>DRF</span><span>WebSockets</span><span>Flutter</span></div>
           </article>
+          <article class="mini reveal spot">
+            <div class="mini__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M7 30 17 10l5 10 4-6 7 16z" /><path d="M5 34h30" /></svg></div>
+            <p class="mono mini__meta">Spericorn · Serverless ops</p>
+            <h4>AWS Lambda ops services</h4>
+            <p>Serverless jobs that audit and configure S3 lifecycle policies, log data on CloudWatch Events schedules, send SNS notifications and write Excel logs, with Lambda layers and SSM-managed config.</p>
+            <div class="chips chips--sm"><span>Lambda</span><span>CloudWatch</span><span>SNS</span><span>SSM</span></div>
+          </article>
+          <article class="mini reveal spot">
+            <div class="mini__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 9h4l4 16h16l3-11H12" /><circle cx="16" cy="31" r="2" /><circle cx="27" cy="31" r="2" /></svg></div>
+            <p class="mono mini__meta">Scope India · 2019 – 2020</p>
+            <h4>E-commerce web app</h4>
+            <p>Django e-commerce application with product catalogue, cart and checkout, built while also training new developers.</p>
+            <div class="chips chips--sm"><span>Django</span><span>jQuery</span><span>MySQL</span></div>
+          </article>
+          <article class="mini reveal spot">
+            <div class="mini__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M4 16 20 8l16 8-16 8z" /><path d="M10 19v8c3 3 17 3 20 0v-8" /></svg></div>
+            <p class="mono mini__meta">UKF College · 2019</p>
+            <h4>CIRI</h4>
+            <p>Campus Intelligent Response Interface: a campus assistant that replaced manual logs for bus entry and exit, student gate passes and outside vehicles.</p>
+            <div class="chips chips--sm"><span>Python</span><span>JavaScript</span></div>
+          </article>
+          <article class="mini reveal spot">
+            <div class="mini__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" /><path d="m25 15-3 7-7 3 3-7z" /></svg></div>
+            <p class="mono mini__meta">UKF College · 2017 – 2018</p>
+            <h4>Wokey</h4>
+            <p>A tourism app built as a team project: a new way to discover and plan trips.</p>
+            <div class="chips chips--sm"><span>Mobile</span><span>Tourism</span></div>
+          </article>
         </div>
       </div>
     </section>
@@ -443,14 +496,17 @@
           <h2 class="section__title reveal">A deep backend core, <em>aimed at AI.</em></h2>
         </div>
         <div class="caps">
-          <div class="cap reveal"><h4>Languages &amp; APIs</h4><p>Python · SQL · FastAPI · Django · DRF · SQLAlchemy · REST · WebSockets / Channels</p></div>
-          <div class="cap reveal"><h4>Data &amp; storage</h4><p>PostgreSQL · PgBouncer · Redis · SQL tuning · data migrations · large-dataset optimisation</p></div>
+          <div class="cap reveal"><h4>Languages &amp; APIs</h4><p>Python · SQL · FastAPI · Django · DRF · Flask · SQLAlchemy · REST · WebSockets / Channels · Pytest</p></div>
+          <div class="cap reveal"><h4>Data &amp; storage</h4><p>PostgreSQL · PgBouncer · Redis · MySQL · SQLite · SQL tuning · data migrations · large-dataset optimisation</p></div>
           <div class="cap reveal"><h4>Distributed processing</h4><p>Celery · SQS consumers · event-driven design · schedulers · retries · multithreading · Kafka basics</p></div>
           <div class="cap reveal"><h4>Cloud</h4><p>AWS: EC2, S3, Lambda, RDS, SQS, SNS, Cognito, CloudWatch, EventBridge, SSM, API Gateway · GCP</p></div>
           <div class="cap reveal"><h4>Document automation</h4><p>python-docx · python-pptx · XlsxWriter · Aspose Words · Highcharts · headless Chromium</p></div>
-          <div class="cap reveal"><h4>Security &amp; governance</h4><p>SSO · RBAC · hierarchical permissions · JWT · Cognito · reCAPTCHA · SOC 2 controls · Snyk · Aikido · Drata</p></div>
-          <div class="cap reveal"><h4>Delivery &amp; observability</h4><p>Docker · Nginx · Gunicorn / Uvicorn · Jenkins · Harness · GitHub Actions · New Relic · Grafana · Kibana</p></div>
-          <div class="cap cap--focus reveal"><h4><span class="pill__dot"></span>AI data · current focus</h4><p>RAG pipelines · embeddings · pgvector · MCP servers · agent tooling · Airflow · Spark · Claude Code / Cursor in daily work</p></div>
+          <div class="cap reveal"><h4>Security &amp; governance</h4><p>SSO · RBAC · hierarchical permissions · JWT · Cognito · reCAPTCHA · SOC 2 controls · Azure AD B2C · Snyk · Aikido · Drata</p></div>
+          <div class="cap reveal"><h4>Observability &amp; reliability</h4><p>New Relic · CloudWatch logs &amp; alarms · Grafana · Prometheus · Elastic / Kibana · alerting · incident response</p></div>
+          <div class="cap reveal"><h4>Delivery &amp; DevOps</h4><p>Docker · Nginx · Gunicorn / Uvicorn · Jenkins · Harness · GitHub Actions · Bitbucket · GitLab · Linux</p></div>
+          <div class="cap reveal"><h4>Also shipped with</h4><p>Flutter · Dart · PyQt5 · Next.js / React · Node / Express · Vue (basic) · jQuery · MongoDB · Firebase · pandas · NumPy</p></div>
+          <div class="cap reveal"><h4>Ways of working</h4><p>Scrum · Jira · client requirement sessions · solution proposals · pre-release reviews · mentoring and training</p></div>
+          <div class="cap cap--focus cap--wide reveal"><h4><span class="pill__dot"></span>AI data · current focus</h4><p>RAG pipelines · embeddings · pgvector · MCP servers · agent tooling · Airflow · Spark · Claude Code / Cursor in daily work</p></div>
         </div>
       </div>
     </section>
@@ -481,9 +537,9 @@
             using incremental rollouts, feature flags and parallel runs.
           </p>
           <div class="principles">
-            <div class="principle reveal"><span class="mono gold">i.</span><div><h4>Ship safely</h4><p>Backups checked, rollbacks planned, results reconciled. Every time.</p></div></div>
-            <div class="principle reveal"><span class="mono gold">ii.</span><div><h4>Own the design</h4><p>AI speeds up the work. Judgement and accountability stay human.</p></div></div>
-            <div class="principle reveal"><span class="mono gold">iii.</span><div><h4>Speak business</h4><p>Gather requirements with clients, propose solutions, and deliver what the board actually reads.</p></div></div>
+            <div class="principle reveal"><span class="mono">i.</span><div><h4>Ship safely</h4><p>Backups checked, rollbacks planned, results reconciled. Every time.</p></div></div>
+            <div class="principle reveal"><span class="mono">ii.</span><div><h4>Own the design</h4><p>AI speeds up the work. Judgement and accountability stay human.</p></div></div>
+            <div class="principle reveal"><span class="mono">iii.</span><div><h4>Speak business</h4><p>Gather requirements with clients, propose solutions, and deliver what the board actually reads.</p></div></div>
           </div>
         </div>
       </div>
@@ -507,19 +563,23 @@
           </li>
           <li class="tl reveal">
             <span class="tl__when mono">2022 — now</span>
-            <div><h4>Software Engineer · Spericorn Technology Inc</h4><p>Five years leading backend development of FCA Tracker for global enterprises, plus PyQt5 desktop and Raspberry Pi kiosk products.</p></div>
+            <div><h4>Software Engineer · Spericorn Technology Inc</h4><p>Five years leading backend development of FCA Tracker for global enterprises, plus desktop, kiosk and serverless products. Client-facing requirements, releases, migrations and production support.</p>
+              <p class="tl__tags mono">FCA Tracker · Opstra Offline POS · Frozen Brothers ICE Track · AWS Lambda ops services</p></div>
           </li>
           <li class="tl reveal">
             <span class="tl__when mono">2020 — 2022</span>
-            <div><h4>Junior Software Engineer · Suffix E Solutions</h4><p>Django REST backends, WebSockets and Flutter apps for agriculture and healthcare: FAMA and PharmAyush.</p></div>
+            <div><h4>Junior Software Engineer · Suffix E Solutions</h4><p>Django REST backends, WebSockets, push notifications, admin dashboards and Flutter apps for agriculture and healthcare.</p>
+              <p class="tl__tags mono">FAMA · PharmAyush</p></div>
           </li>
           <li class="tl reveal">
             <span class="tl__when mono">2019 — 2020</span>
-            <div><h4>Intern &amp; part-time IT trainer · Scope India</h4><p>Built a Django e-commerce application and taught others to code.</p></div>
+            <div><h4>Intern &amp; part-time IT trainer · Scope India</h4><p>Built a Django e-commerce application and taught others to code.</p>
+              <p class="tl__tags mono">E-commerce web app</p></div>
           </li>
           <li class="tl reveal">
             <span class="tl__when mono">2015 — 2019</span>
-            <div><h4>B.Tech, Computer Science &amp; Engineering · KTU</h4><p>UKF College of Engineering and Technology. Built CIRI, a campus assistant that automated gate passes and vehicle logs.</p></div>
+            <div><h4>B.Tech, Computer Science &amp; Engineering · KTU</h4><p>UKF College of Engineering and Technology. Built CIRI, a campus assistant that automated gate passes and vehicle logs.</p>
+              <p class="tl__tags mono">CIRI · Wokey</p></div>
           </li>
         </ol>
       </div>
