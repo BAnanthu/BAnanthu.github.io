@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>B Ananthu — Senior Software Engineer · AI Data Engineering</title>
+  <meta name="description" content="B Ananthu is a senior Python engineer with 6+ years building enterprise data platforms, async pipelines and reporting engines, now engineering the layer between data and AI: multimodal ingestion, retrieval (RAG) and governed agent access." />
+  <meta name="author" content="B Ananthu" />
+  <meta name="theme-color" content="#07080b" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="B Ananthu — Data systems that AI can trust" />
+  <meta property="og:description" content="Senior Software Engineer (Python) moving into AI Data Engineering: pipelines, RAG, semantic and agent layers, governance." />
+  <meta property="og:image" content="assets/img/portrait.jpg" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__brand" aria-label="B Ananthu, back to top">
+      <svg class="monogram" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f3dcaa" /><stop offset="1" stop-color="#b98f4f" />
+          </linearGradient>
+        </defs>
+        <rect x="6" y="6" width="36" height="36" rx="2" transform="rotate(45 24 24)" fill="none" stroke="url(#mg)" stroke-width="1" />
+        <text x="24" y="30.5" text-anchor="middle" font-family="Instrument Serif, serif" font-size="19" fill="url(#mg)">BA</text>
+      </svg>
+      <span class="nav__name">B&nbsp;Ananthu</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#focus">Focus</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#work">Work</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#journey">Journey</a>
+    </nav>
+    <a href="#contact" class="btn btn--ghost btn--sm magnetic">Let’s talk</a>
+    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+  <div class="menu" id="menu" aria-hidden="true">
+    <a href="#focus">Focus</a><a href="#architecture">Architecture</a><a href="#work">Work</a>
+    <a href="#capabilities">Capabilities</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+  </div>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero__vignette" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <p class="pill reveal"><span class="pill__dot"></span>Open to AI Data &amp; Platform Engineering roles</p>
+        <p class="eyebrow reveal">Senior Software Engineer<span class="eyebrow__rest"><span class="sep"> · </span>Python · AI Data Engineering</span></p>
+        <h1 class="hero__title">
+          <span class="line"><span>Data systems</span></span>
+          <span class="line"><span>that AI can <em class="gold">trust.</em></span></span>
+        </h1>
+        <p class="hero__lead reveal">
+          I’m <strong>Ananthu</strong>, a backend engineer with 6+ years building enterprise data platforms, async
+          pipelines and reporting engines in Python. Now I build the layer between data and AI: multimodal ingestion,
+          retrieval (RAG), and governed access for AI agents.
+        </p>
+        <div class="hero__cta reveal">
+          <a href="#work" class="btn btn--gold magnetic">See the work <span class="arrow">→</span></a>
+          <a href="assets/B_Ananthu_CV_2026.pdf" class="btn btn--ghost magnetic" download>Download CV</a>
+        </div>
+      </div>
+      <div class="hero__foot container">
+        <span class="mono">Kollam, Kerala · India</span>
+        <span class="scroll-cue" aria-hidden="true"><span></span></span>
+        <span class="mono"><span id="clock">--:--</span> IST</span>
+      </div>
+    </section>
+
+    <!-- ============ METRICS ============ -->
+    <section class="metrics container" aria-label="Highlights">
+      <div class="metric reveal">
+        <div class="metric__value"><span data-count="6">0</span><sup>+</sup></div>
+        <div class="metric__label">years shipping production Python</div>
+      </div>
+      <div class="metric reveal">
+        <div class="metric__value metric__value--text">Months <span class="gold">→</span> Minutes</div>
+        <div class="metric__label">enterprise report turnaround, automated</div>
+      </div>
+      <div class="metric reveal">
+        <div class="metric__value"><span data-count="100">0</span>K<sup>+</sup></div>
+        <div class="metric__label">records per workflow, tuned for load</div>
+      </div>
+      <div class="metric reveal">
+        <div class="metric__value metric__value--text">Weeks <span class="gold">→</span> Days</div>
+        <div class="metric__label">asset-data extraction with an AI team</div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Python</span><i>✦</i><span>FastAPI</span><i>✦</i><span>Django</span><i>✦</i><span>PostgreSQL</span><i>✦</i>
+        <span>pgvector</span><i>✦</i><span>Celery</span><i>✦</i><span>Redis</span><i>✦</i><span>Amazon SQS</span><i>✦</i>
+        <span>AWS Lambda</span><i>✦</i><span>RAG</span><i>✦</i><span>MCP</span><i>✦</i><span>SQLAlchemy</span><i>✦</i>
+        <span>Event-driven</span><i>✦</i><span>RBAC</span><i>✦</i><span>SOC 2</span><i>✦</i>
+        <span>Python</span><i>✦</i><span>FastAPI</span><i>✦</i><span>Django</span><i>✦</i><span>PostgreSQL</span><i>✦</i>
+        <span>pgvector</span><i>✦</i><span>Celery</span><i>✦</i><span>Redis</span><i>✦</i><span>Amazon SQS</span><i>✦</i>
+        <span>AWS Lambda</span><i>✦</i><span>RAG</span><i>✦</i><span>MCP</span><i>✦</i><span>SQLAlchemy</span><i>✦</i>
+        <span>Event-driven</span><i>✦</i><span>RBAC</span><i>✦</i><span>SOC 2</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ FOCUS ============ -->
+    <section class="section" id="focus">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker reveal"><span>01</span> Focus</p>
+          <h2 class="section__title reveal">Where data engineering, software engineering and <em>AI infrastructure</em> meet.</h2>
+          <p class="section__lead reveal">
+            Traditional data engineering moves tables into dashboards. The systems being built now feed AI, and an AI is
+            only as good as the data it can reach, how fresh that data is, and the guardrails around it. That layer is
+            my work: the role many teams now call <strong>AI Data Engineer</strong>.
+          </p>
+        </div>
+
+        <div class="focus">
+          <div class="venn reveal" aria-hidden="true">
+            <svg viewBox="0 0 420 400">
+              <defs>
+                <radialGradient id="vg1" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d6b37a" stop-opacity=".16" /><stop offset="1" stop-color="#d6b37a" stop-opacity="0" /></radialGradient>
+                <radialGradient id="vg2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8fb3d9" stop-opacity=".14" /><stop offset="1" stop-color="#8fb3d9" stop-opacity="0" /></radialGradient>
+                <radialGradient id="vg3" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ece7dd" stop-opacity=".10" /><stop offset="1" stop-color="#ece7dd" stop-opacity="0" /></radialGradient>
+              </defs>
+              <g class="venn__spin">
+                <circle cx="150" cy="150" r="110" fill="url(#vg1)" stroke="#d6b37a" stroke-opacity=".55" />
+                <circle cx="270" cy="150" r="110" fill="url(#vg2)" stroke="#8fb3d9" stroke-opacity=".5" />
+                <circle cx="210" cy="252" r="110" fill="url(#vg3)" stroke="#ece7dd" stroke-opacity=".35" />
+              </g>
+              <text x="112" y="112" class="venn__label">Data</text>
+              <text x="112" y="130" class="venn__label">Engineering</text>
+              <text x="308" y="112" class="venn__label" text-anchor="end">Software</text>
+              <text x="308" y="130" class="venn__label" text-anchor="end">Engineering</text>
+              <text x="210" y="318" class="venn__label" text-anchor="middle">AI Infrastructure</text>
+              <circle cx="210" cy="186" r="5" fill="#f3dcaa" class="venn__core" />
+              <circle cx="210" cy="186" r="14" fill="none" stroke="#f3dcaa" stroke-opacity=".5" class="venn__pulse" />
+              <text x="210" y="216" text-anchor="middle" class="venn__center">AI Data Engineer</text>
+            </svg>
+          </div>
+
+          <div class="pillars">
+            <article class="pillar reveal spot">
+              <div class="pillar__icon" aria-hidden="true">
+                <svg viewBox="0 0 40 40"><path d="M4 10h12M4 20h18M4 30h12" /><path d="M22 10c8 0 8 10 14 10M22 30c8 0 8-10 14-10" /><circle cx="36" cy="20" r="2.5" /></svg>
+              </div>
+              <h3>Multimodal pipelines</h3>
+              <p>Structured tables and unstructured files (PDFs, photos, field surveys) brought into one clean, queryable store.</p>
+              <div class="pillar__split">
+                <div><span class="tag tag--proven">Proven in production</span>
+                  <ul><li>S3-event-triggered ingestion</li><li>SQS consumers on FastAPI workers</li><li>Mobile ZIP sync and asset-data merging</li><li>OCR and Amazon Rekognition extraction</li></ul></div>
+                <div><span class="tag tag--next">Building toward</span>
+                  <ul><li>Chunking and embeddings for RAG</li><li>pgvector hybrid retrieval</li><li>Airflow / Spark orchestration</li></ul></div>
+              </div>
+            </article>
+
+            <article class="pillar reveal spot">
+              <div class="pillar__icon" aria-hidden="true">
+                <svg viewBox="0 0 40 40"><circle cx="20" cy="8" r="3.5" /><circle cx="8" cy="30" r="3.5" /><circle cx="32" cy="30" r="3.5" /><circle cx="20" cy="22" r="2" /><path d="M20 11.5v8.5M18.3 23.3 10.7 28M21.7 23.3 29.3 28" /></svg>
+              </div>
+              <h3>Semantic &amp; agent layers</h3>
+              <p>Well-modelled domains exposed as safe, typed tools, so AI agents can query live data without breaking production.</p>
+              <div class="pillar__split">
+                <div><span class="tag tag--proven">Proven in production</span>
+                  <ul><li>5-level domain model, project → asset</li><li>Upstream / downstream cost recalculation</li><li>Scalable REST APIs (Django, FastAPI)</li></ul></div>
+                <div><span class="tag tag--next">Building toward</span>
+                  <ul><li>MCP servers with governed tools</li><li>Read-only, rate-limited agent access</li><li>Semantic definitions over Postgres</li></ul></div>
+              </div>
+            </article>
+
+            <article class="pillar reveal spot">
+              <div class="pillar__icon" aria-hidden="true">
+                <svg viewBox="0 0 40 40"><path d="M20 4 34 9v10c0 9-6 15-14 17C12 34 6 28 6 19V9z" /><path d="m14 20 4.5 4.5L27 16" /></svg>
+              </div>
+              <h3>Quality &amp; governance</h3>
+              <p>Data an AI can trust: validated, scoped by role, auditable, and never stale.</p>
+              <div class="pillar__split">
+                <div><span class="tag tag--proven">Proven in production</span>
+                  <ul><li>Automated validation before delivery</li><li>Hierarchical RBAC, SSO, Cognito / JWT</li><li>SOC 2 supporting controls</li><li>Hash-chained, append-only audit logs</li></ul></div>
+                <div><span class="tag tag--next">Building toward</span>
+                  <ul><li>Row-level policies for AI access</li><li>Schema contracts and freshness SLAs</li></ul></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ARCHITECTURE ============ -->
+    <section class="section section--alt" id="architecture">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker reveal"><span>02</span> Architecture</p>
+          <h2 class="section__title reveal">From raw field data to board-ready decisions, <em>and to AI.</em></h2>
+          <p class="section__lead reveal">
+            The shape of the systems I build. Every stage is event-driven, retry-safe and observable. The last stage is
+            where the next part of my career sits: serving the same trusted data to AI agents.
+          </p>
+        </div>
+
+        <div class="pipeline reveal" aria-hidden="true">
+          <svg viewBox="0 0 1200 360" class="pipeline__svg">
+            <defs>
+              <linearGradient id="pl" gradientUnits="userSpaceOnUse" x1="150" y1="0" x2="1100" y2="0"><stop offset="0" stop-color="#d6b37a" stop-opacity=".1" /><stop offset=".5" stop-color="#d6b37a" stop-opacity=".55" /><stop offset="1" stop-color="#8fb3d9" stop-opacity=".5" /></linearGradient>
+              <filter id="glow"><feGaussianBlur stdDeviation="3" /><feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+            </defs>
+            <!-- source fan-in -->
+            <path id="p1" d="M150 60 C 230 60, 230 180, 300 180" class="pl-path" />
+            <path id="p2" d="M150 140 C 230 140, 230 180, 300 180" class="pl-path" />
+            <path id="p3" d="M150 220 C 230 220, 230 180, 300 180" class="pl-path" />
+            <path id="p4" d="M150 300 C 230 300, 230 180, 300 180" class="pl-path" />
+            <!-- spine -->
+            <path id="p5" d="M300 180 H 1010" class="pl-path pl-path--spine" />
+            <!-- fan-out -->
+            <path id="p6" d="M1010 180 C 1060 180, 1060 90, 1100 90" class="pl-path" />
+            <path id="p7" d="M1010 180 H 1100" class="pl-path" />
+            <path id="p8" d="M1010 180 C 1060 180, 1060 270, 1100 270" class="pl-path" />
+
+            <g class="pl-src">
+              <rect x="30" y="40" width="120" height="40" rx="20" /><text x="90" y="65">Field surveys</text>
+              <rect x="30" y="120" width="120" height="40" rx="20" /><text x="90" y="145">PDFs &amp; docs</text>
+              <rect x="30" y="200" width="120" height="40" rx="20" /><text x="90" y="225">Photos</text>
+              <rect x="30" y="280" width="120" height="40" rx="20" /><text x="90" y="305">SQL tables</text>
+            </g>
+
+            <g class="pl-stage">
+              <circle cx="300" cy="180" r="34" /><text x="300" y="176" class="pl-n">01</text><text x="300" y="192">Ingest</text>
+              <text x="300" y="240" class="pl-sub">S3 events · SQS</text>
+              <circle cx="478" cy="180" r="34" /><text x="478" y="176" class="pl-n">02</text><text x="478" y="192">Process</text>
+              <text x="478" y="240" class="pl-sub">Celery · FastAPI workers</text>
+              <circle cx="656" cy="180" r="34" /><text x="656" y="176" class="pl-n">03</text><text x="656" y="192">Validate</text>
+              <text x="656" y="240" class="pl-sub">QA/QC · schema rules</text>
+              <circle cx="834" cy="180" r="34" /><text x="834" y="176" class="pl-n">04</text><text x="834" y="192">Store</text>
+              <text x="834" y="240" class="pl-sub">PostgreSQL · pgvector</text>
+              <circle cx="1010" cy="180" r="38" class="pl-gate" /><text x="1010" y="176" class="pl-n">05</text><text x="1010" y="192">Serve</text>
+              <text x="1010" y="244" class="pl-sub">APIs · MCP · RBAC</text>
+            </g>
+
+            <g class="pl-out">
+              <rect x="1100" y="70" width="90" height="40" rx="20" /><text x="1145" y="95">Reports</text>
+              <rect x="1100" y="160" width="90" height="40" rx="20" /><text x="1145" y="185">Apps</text>
+              <rect x="1100" y="250" width="90" height="40" rx="20" class="pl-ai" /><text x="1145" y="275" class="pl-ai-t">AI agents</text>
+            </g>
+
+            <g filter="url(#glow)" class="pl-dots">
+              <circle r="3.2"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#p1" /></animateMotion></circle>
+              <circle r="3.2"><animateMotion dur="2.8s" begin=".6s" repeatCount="indefinite"><mpath href="#p2" /></animateMotion></circle>
+              <circle r="3.2"><animateMotion dur="3.4s" begin="1.1s" repeatCount="indefinite"><mpath href="#p3" /></animateMotion></circle>
+              <circle r="3.2"><animateMotion dur="3s" begin=".3s" repeatCount="indefinite"><mpath href="#p4" /></animateMotion></circle>
+              <circle r="3.6"><animateMotion dur="4.4s" repeatCount="indefinite"><mpath href="#p5" /></animateMotion></circle>
+              <circle r="3.6"><animateMotion dur="4.4s" begin="1.5s" repeatCount="indefinite"><mpath href="#p5" /></animateMotion></circle>
+              <circle r="3.6"><animateMotion dur="4.4s" begin="2.9s" repeatCount="indefinite"><mpath href="#p5" /></animateMotion></circle>
+              <circle r="3"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#p6" /></animateMotion></circle>
+              <circle r="3"><animateMotion dur="1.6s" begin=".5s" repeatCount="indefinite"><mpath href="#p7" /></animateMotion></circle>
+              <circle r="3" class="pl-dot-ai"><animateMotion dur="1.8s" begin="1s" repeatCount="indefinite"><mpath href="#p8" /></animateMotion></circle>
+            </g>
+          </svg>
+        </div>
+
+        <div class="stages">
+          <div class="stage reveal"><span class="mono gold">01 · Ingest</span><p>Pre-signed uploads, S3 event triggers and SQS queues absorb bursts of field data without dropping a file.</p></div>
+          <div class="stage reveal"><span class="mono gold">02 · Process</span><p>Celery and FastAPI workers extract, OCR, compress and merge, with retries, dead-letter handling and tuned memory.</p></div>
+          <div class="stage reveal"><span class="mono gold">03 · Validate</span><p>Automated checks catch missing, inconsistent and out-of-range data before anything reaches a client.</p></div>
+          <div class="stage reveal"><span class="mono gold">04 · Store</span><p>PostgreSQL modelled around the domain, with SQL tuned for 100K+ record workflows and vectors alongside rows.</p></div>
+          <div class="stage reveal"><span class="mono gold">05 · Serve</span><p>Role-scoped APIs and document engines today. Governed MCP tools for AI agents next.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker reveal"><span>03</span> Selected work</p>
+          <h2 class="section__title reveal">Platforms that carry <em>real money and real decisions.</em></h2>
+        </div>
+
+        <!-- FCA -->
+        <article class="case reveal">
+          <div class="case__body">
+            <div class="case__meta mono"><span>Flagship</span><span>Spericorn Technology</span><span>2022 – present</span><span>Team of ~17</span></div>
+            <h3 class="case__title">FCA Tracker</h3>
+            <p class="case__sub">Facility condition assessment and capital-planning platform</p>
+            <p class="case__text">
+              Gives global enterprises a data-backed view of the condition of their facilities and assets, and turns
+              survey findings, recommendations, capital requests and asset data into <strong>10-year, board-ready
+              investment plans</strong>. Used across banking, healthcare, aerospace, technology, semiconductor and
+              consumer goods.
+            </p>
+            <ul class="case__list">
+              <li>Led the platform end to end, from mobile field surveys through QA/QC to executive deliverables</li>
+              <li>Designed hierarchical APIs across project → region → site → building → asset, with upstream and downstream cost recalculation</li>
+              <li>Built a template-driven report engine for Word, PDF, Excel and PowerPoint, with dynamic charts, SVG visualisations and headless-Chromium rendering</li>
+              <li>Engineered event-driven processing: Celery / Redis, FastAPI workers consuming SQS, S3-triggered ingestion</li>
+              <li>Bulk image pipeline: chunked uploads, EXIF, compression, thumbnails, OCR and Amazon Rekognition</li>
+              <li>Hierarchical RBAC, enterprise SSO, Cognito / JWT / cookie auth and SOC 2 supporting controls</li>
+              <li>Production data changes within 4–5 hours, with backups, rollback plans and reconciliation reports</li>
+            </ul>
+            <div class="impact">
+              <div><span class="impact__v">Months → minutes</span><span class="impact__l">report turnaround</span></div>
+              <div><span class="impact__v">Weeks → days</span><span class="impact__l">AI-assisted data extraction</span></div>
+              <div><span class="impact__v">AWS + GCP</span><span class="impact__l">cloud infrastructure</span></div>
+            </div>
+            <div class="chips"><span>Python</span><span>Django</span><span>FastAPI</span><span>PostgreSQL</span><span>PgBouncer</span><span>Celery</span><span>Redis</span><span>SQS</span><span>Lambda</span><span>EventBridge</span><span>python-docx</span><span>python-pptx</span><span>XlsxWriter</span><span>Aspose</span><span>Selenium</span></div>
+          </div>
+          <div class="case__visual" aria-hidden="true">
+            <svg viewBox="0 0 420 460" class="tree">
+              <defs><linearGradient id="tg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8fb3d9" /><stop offset="1" stop-color="#f3dcaa" /></linearGradient></defs>
+              <g class="tree__edges">
+                <path id="e1" d="M210 380 C 210 340, 120 340, 120 300" /><path id="e2" d="M210 380 C 210 340, 300 340, 300 300" />
+                <path id="e3" d="M120 300 C 120 260, 210 260, 210 220" /><path id="e4" d="M300 300 C 300 260, 210 260, 210 220" />
+                <path id="e5" d="M210 220 C 210 190, 140 190, 140 160" /><path id="e6" d="M210 220 C 210 190, 280 190, 280 160" />
+                <path id="e7" d="M140 160 C 140 120, 210 120, 210 90" /><path id="e8" d="M280 160 C 280 120, 210 120, 210 90" />
+              </g>
+              <g class="tree__flow">
+                <circle r="3"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#e1" /></animateMotion></circle>
+                <circle r="3"><animateMotion dur="2.4s" begin=".7s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#e2" /></animateMotion></circle>
+                <circle r="3"><animateMotion dur="2.2s" begin=".3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#e3" /></animateMotion></circle>
+                <circle r="3"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#e4" /></animateMotion></circle>
+                <circle r="3"><animateMotion dur="2s" begin=".5s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#e5" /></animateMotion></circle>
+                <circle r="3"><animateMotion dur="2s" begin="1.3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#e6" /></animateMotion></circle>
+                <circle r="3"><animateMotion dur="1.8s" begin=".9s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#e7" /></animateMotion></circle>
+                <circle r="3"><animateMotion dur="1.8s" begin="1.6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#e8" /></animateMotion></circle>
+              </g>
+              <g class="tree__nodes">
+                <g transform="translate(210 70)"><rect x="-62" y="-20" width="124" height="40" rx="6" class="n-top" /><text y="5">Capital plan</text></g>
+                <g transform="translate(140 160)"><rect x="-46" y="-17" width="92" height="34" rx="6" /><text y="5">Region</text></g>
+                <g transform="translate(280 160)"><rect x="-46" y="-17" width="92" height="34" rx="6" /><text y="5">Region</text></g>
+                <g transform="translate(210 220)"><rect x="-46" y="-17" width="92" height="34" rx="6" /><text y="5">Site</text></g>
+                <g transform="translate(120 300)"><rect x="-46" y="-17" width="92" height="34" rx="6" /><text y="5">Building</text></g>
+                <g transform="translate(300 300)"><rect x="-46" y="-17" width="92" height="34" rx="6" /><text y="5">Building</text></g>
+                <g transform="translate(210 395)"><rect x="-46" y="-17" width="92" height="34" rx="6" /><text y="5">Asset</text></g>
+              </g>
+              <text x="210" y="24" class="tree__cap" text-anchor="middle">Costs roll up · changes flow down</text>
+              <g class="docs" transform="translate(18 420)">
+                <rect width="58" height="24" rx="4" /><text x="29" y="16">DOCX</text>
+                <rect x="66" width="58" height="24" rx="4" /><text x="95" y="16">PDF</text>
+                <rect x="268" width="58" height="24" rx="4" /><text x="297" y="16">XLSX</text>
+                <rect x="334" width="58" height="24" rx="4" /><text x="363" y="16">PPTX</text>
+              </g>
+            </svg>
+          </div>
+        </article>
+
+        <!-- SHIFA -->
+        <article class="case case--flip reveal">
+          <div class="case__body">
+            <div class="case__meta mono"><span>Independent build</span><span>2026</span><span>Deployed on a VPS</span></div>
+            <h3 class="case__title">Shifa Sports Hub</h3>
+            <p class="case__sub">Booking and payments platform for a kayaking and turf venue in Kerala</p>
+            <p class="case__text">
+              Designed and built alone, end to end: guests book kayak tours and turf slots, pay online, and staff run the
+              venue from a secure admin. Built the way money software should be: <strong>every rupee is accounted for,
+              every action can be proven.</strong>
+            </p>
+            <ul class="case__list">
+              <li>Slot booking that holds up under race conditions, tested against a real PostgreSQL 18</li>
+              <li>Razorpay payments with verified webhooks, holds, refunds, idempotency keys and a reconciliation sweep</li>
+              <li>Append-only, hash-chained payment ledger and audit log: who did what, before → after, provably</li>
+              <li>Staff admin with 2-step sign-in, role checks and runtime kill-switches for bookings, payments and refunds</li>
+              <li>10 languages including right-to-left Arabic and Hebrew; CI gates (types, lint, unit, DB, E2E) before automatic deploys</li>
+            </ul>
+            <div class="impact">
+              <div><span class="impact__v">103</span><span class="impact__l">test files: unit, DB, E2E</span></div>
+              <div><span class="impact__v">10</span><span class="impact__l">languages, incl. RTL</span></div>
+              <div><span class="impact__v">0</span><span class="impact__l">card details stored on the server</span></div>
+            </div>
+            <div class="chips"><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>PostgreSQL 18</span><span>Drizzle</span><span>Razorpay</span><span>Zod</span><span>Vitest</span><span>Playwright</span><span>GitHub Actions</span></div>
+            <a class="link-arrow magnetic" href="https://shifasportshub.com" target="_blank" rel="noopener">Visit shifasportshub.com <span>↗</span></a>
+          </div>
+          <div class="case__visual" aria-hidden="true">
+            <svg viewBox="0 0 420 460" class="slots">
+              <text x="30" y="40" class="slots__cap">Kayak · Today</text>
+              <text x="390" y="40" class="slots__cap" text-anchor="end">30-min slots</text>
+              <g class="slots__grid" transform="translate(30 62)"></g>
+              <g transform="translate(30 330)" class="ledger">
+                <rect width="360" height="98" rx="10" />
+                <text x="18" y="28" class="ledger__h">payment_ledger</text>
+                <text x="342" y="28" class="ledger__h" text-anchor="end">append-only</text>
+                <g class="ledger__rows">
+                  <text x="18" y="54">+ ₹1,800 · pay_Q7f…</text><text x="342" y="54" text-anchor="end">#a91c…</text>
+                  <text x="18" y="76">− ₹600 · rfnd_Q8a…</text><text x="342" y="76" text-anchor="end">#3e07…</text>
+                </g>
+              </g>
+              <path d="M30 312 q 22 -10 45 0 t 45 0 t 45 0 t 45 0 t 45 0 t 45 0 t 45 0 t 45 0" class="wave" />
+            </svg>
+          </div>
+        </article>
+
+        <!-- OTHER WORK -->
+        <div class="grid-work">
+          <article class="mini reveal spot">
+            <div class="mini__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="5" y="7" width="30" height="20" rx="2" /><path d="M14 33h12M20 27v6" /><path d="M11 17h6M11 21h10" /><circle cx="29" cy="13" r="2" class="off" /></svg></div>
+            <p class="mono mini__meta">Spericorn · 2022 – 2023</p>
+            <h4>Opstra Offline POS</h4>
+            <p>Cross-platform point of sale that keeps billing, price lists, offers and loyalty running when the internet drops, then syncs back.</p>
+            <div class="chips chips--sm"><span>PyQt5</span><span>MySQL</span><span>Offline-first</span></div>
+          </article>
+          <article class="mini reveal spot">
+            <div class="mini__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="10" y="4" width="20" height="32" rx="3" /><path d="M15 26h10" /><path d="M14 12c2-2 4 2 6 0s4 2 6 0" /><path d="M14 17c2-2 4 2 6 0s4 2 6 0" /></svg></div>
+            <p class="mono mini__meta">Raspberry Pi · Kiosk</p>
+            <h4>Frozen Brothers ICE Track</h4>
+            <p>Touchscreen interface and telemetry layer for frozen-drink machines on a Raspberry Pi 3: live machine data, settings, alerts and smooth in-store video ads.</p>
+            <div class="chips chips--sm"><span>Python</span><span>PyQt5</span><span>Telemetry</span></div>
+          </article>
+          <article class="mini reveal spot">
+            <div class="mini__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M8 32V14l12-8 12 8v18z" /><path d="M20 15v10M15 20h10" /></svg></div>
+            <p class="mono mini__meta">Suffix E Solutions · 2021</p>
+            <h4>PharmAyush</h4>
+            <p>AYUSH online pharmacy: Flutter app and Django backend, with prescription upload and OCR ordering, tracking and payments. Shipped to Google Play.</p>
+            <div class="chips chips--sm"><span>Flutter</span><span>Django</span><span>REST</span></div>
+          </article>
+          <article class="mini reveal spot">
+            <div class="mini__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 34V18" /><path d="M20 22c-6 0-10-4-10-10 6 0 10 4 10 10zM20 18c0-6 4-10 10-10 0 6-4 10-10 10z" /></svg></div>
+            <p class="mono mini__meta">Suffix E Solutions · 2021</p>
+            <h4>FAMA</h4>
+            <p>Ticketing platform for agricultural officers and scientists to raise, track and resolve farmers’ issues, with real-time WebSockets and push notifications.</p>
+            <div class="chips chips--sm"><span>DRF</span><span>WebSockets</span><span>Flutter</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CAPABILITIES ============ -->
+    <section class="section section--alt" id="capabilities">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker reveal"><span>04</span> Capabilities</p>
+          <h2 class="section__title reveal">A deep backend core, <em>aimed at AI.</em></h2>
+        </div>
+        <div class="caps">
+          <div class="cap reveal"><h4>Languages &amp; APIs</h4><p>Python · SQL · FastAPI · Django · DRF · SQLAlchemy · REST · WebSockets / Channels</p></div>
+          <div class="cap reveal"><h4>Data &amp; storage</h4><p>PostgreSQL · PgBouncer · Redis · SQL tuning · data migrations · large-dataset optimisation</p></div>
+          <div class="cap reveal"><h4>Distributed processing</h4><p>Celery · SQS consumers · event-driven design · schedulers · retries · multithreading · Kafka basics</p></div>
+          <div class="cap reveal"><h4>Cloud</h4><p>AWS: EC2, S3, Lambda, RDS, SQS, SNS, Cognito, CloudWatch, EventBridge, SSM, API Gateway · GCP</p></div>
+          <div class="cap reveal"><h4>Document automation</h4><p>python-docx · python-pptx · XlsxWriter · Aspose Words · Highcharts · headless Chromium</p></div>
+          <div class="cap reveal"><h4>Security &amp; governance</h4><p>SSO · RBAC · hierarchical permissions · JWT · Cognito · reCAPTCHA · SOC 2 controls · Snyk · Aikido · Drata</p></div>
+          <div class="cap reveal"><h4>Delivery &amp; observability</h4><p>Docker · Nginx · Gunicorn / Uvicorn · Jenkins · Harness · GitHub Actions · New Relic · Grafana · Kibana</p></div>
+          <div class="cap cap--focus reveal"><h4><span class="pill__dot"></span>AI data · current focus</h4><p>RAG pipelines · embeddings · pgvector · MCP servers · agent tooling · Airflow · Spark · Claude Code / Cursor in daily work</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="container about">
+        <div class="portrait reveal">
+          <svg class="portrait__orbits" viewBox="0 0 400 400" aria-hidden="true">
+            <circle cx="200" cy="200" r="186" class="o1" />
+            <circle cx="200" cy="200" r="168" class="o2" />
+            <g class="o-spin"><circle cx="200" cy="14" r="4" class="o-dot" /></g>
+            <g class="o-spin o-spin--rev"><circle cx="200" cy="32" r="2.5" class="o-dot o-dot--blue" /></g>
+          </svg>
+          <img src="assets/img/portrait.jpg" alt="Portrait of B Ananthu" width="400" height="400" loading="lazy" />
+        </div>
+        <div class="about__text">
+          <p class="kicker reveal"><span>05</span> About</p>
+          <h2 class="section__title reveal">Calm systems under <em>real-world load.</em></h2>
+          <p class="reveal">
+            I design and scale data-heavy systems in Python: architectures that handle high-volume data, complex
+            workflows and asynchronous processing, and stay stable when production gets busy. I care about performance,
+            reliability, and code the next engineer can own.
+          </p>
+          <p class="reveal">
+            I use AI tools such as Claude Code and Cursor every day, for speed in building, refactoring and review, while
+            design decisions and quality stay mine. I’ve also moved legacy codebases to modern stacks with zero downtime,
+            using incremental rollouts, feature flags and parallel runs.
+          </p>
+          <div class="principles">
+            <div class="principle reveal"><span class="mono gold">i.</span><div><h4>Ship safely</h4><p>Backups checked, rollbacks planned, results reconciled. Every time.</p></div></div>
+            <div class="principle reveal"><span class="mono gold">ii.</span><div><h4>Own the design</h4><p>AI speeds up the work. Judgement and accountability stay human.</p></div></div>
+            <div class="principle reveal"><span class="mono gold">iii.</span><div><h4>Speak business</h4><p>Gather requirements with clients, propose solutions, and deliver what the board actually reads.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ JOURNEY ============ -->
+    <section class="section section--alt" id="journey">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker reveal"><span>06</span> Journey</p>
+          <h2 class="section__title reveal">Seven years, <em>one direction.</em></h2>
+        </div>
+        <ol class="timeline">
+          <li class="tl reveal tl--next">
+            <span class="tl__when mono">Next</span>
+            <div><h4>AI Data Engineer · Data &amp; AI Platform Engineer</h4><p>Multimodal pipelines, RAG, MCP-based agent layers and data governance for AI, on a foundation of six years in production.</p></div>
+          </li>
+          <li class="tl reveal">
+            <span class="tl__when mono">2026</span>
+            <div><h4>Independent · Shifa Sports Hub</h4><p>Designed, built and deployed a full booking and payments platform end to end, alongside my full-time role.</p></div>
+          </li>
+          <li class="tl reveal">
+            <span class="tl__when mono">2022 — now</span>
+            <div><h4>Software Engineer · Spericorn Technology Inc</h4><p>Five years leading backend development of FCA Tracker for global enterprises, plus PyQt5 desktop and Raspberry Pi kiosk products.</p></div>
+          </li>
+          <li class="tl reveal">
+            <span class="tl__when mono">2020 — 2022</span>
+            <div><h4>Junior Software Engineer · Suffix E Solutions</h4><p>Django REST backends, WebSockets and Flutter apps for agriculture and healthcare: FAMA and PharmAyush.</p></div>
+          </li>
+          <li class="tl reveal">
+            <span class="tl__when mono">2019 — 2020</span>
+            <div><h4>Intern &amp; part-time IT trainer · Scope India</h4><p>Built a Django e-commerce application and taught others to code.</p></div>
+          </li>
+          <li class="tl reveal">
+            <span class="tl__when mono">2015 — 2019</span>
+            <div><h4>B.Tech, Computer Science &amp; Engineering · KTU</h4><p>UKF College of Engineering and Technology. Built CIRI, a campus assistant that automated gate passes and vehicle logs.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact">
+      <div class="contact__glow" aria-hidden="true"></div>
+      <div class="container contact__inner">
+        <p class="kicker reveal"><span>07</span> Contact</p>
+        <h2 class="contact__title reveal">Let’s build data systems<br />AI can <em class="gold">trust.</em></h2>
+        <a class="contact__mail magnetic reveal" href="mailto:bananthu97@gmail.com">bananthu97@gmail.com <span>↗</span></a>
+        <div class="contact__links reveal">
+          <a href="https://www.linkedin.com/in/ananthu-b-91351a139/" target="_blank" rel="noopener" class="btn btn--ghost magnetic">LinkedIn</a>
+          <a href="https://github.com/BAnanthu" target="_blank" rel="noopener" class="btn btn--ghost magnetic">GitHub</a>
+          <a href="assets/B_Ananthu_CV_2026.pdf" download class="btn btn--gold magnetic">Download CV <span class="arrow">↓</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>© <span id="year">2026</span> B Ananthu</span>
+    <span class="mono">Data · Systems · AI — Kerala, India</span>
+    <a href="#top" class="mono">Back to top ↑</a>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+  <script type="module" src="assets/js/hero.js"></script>
+</body>
+</html>
